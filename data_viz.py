@@ -17,6 +17,16 @@ plt.ylabel('Petal Length in cm')
 plt.savefig('iris_petal_length.png')
 plt.close()
 
+Average_Petal_LinePlot = df.groupby('species')[['sepal length (cm)', 'sepal width (cm)']].mean().reset_index()
 
+
+plt.plot(Average_Petal_LinePlot['species'], Average_Petal_LinePlot['sepal length (cm)'], marker='o', label='Sepal Length')
+plt.plot(Average_Petal_LinePlot['species'], Average_Petal_LinePlot['sepal width (cm)'], marker='s', label='Sepal Width')
+plt.title('Average Dimensions of Sepal')
+plt.xlabel('Species')
+plt.ylabel('Cm')
+plt.legend()
+plt.savefig('iris_line.png')
+plt.close()
 
 print("Plots saved as iris_petal_length.png")
